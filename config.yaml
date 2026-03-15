@@ -1,0 +1,112 @@
+# Configuration file for content automation system
+
+# Local niches are used when Google Sheets is not configured.
+niches:
+  - niche: "AI automation"
+    keywords:
+      - "AI automation"
+      - "workflow automation"
+      - "content pipeline"
+    sources:
+      - reddit
+      - rss
+      - youtube
+
+# Cloud Proxy Configuration
+cloud_proxy:
+  enabled: false  # Enable proxy/cloud services usage
+  type: http  # http, https, socks5
+  host: null  # Set via env PROXY_HOST
+  port: null  # Set via env PROXY_PORT
+  username: null  # Set via env PROXY_USERNAME
+  password: null  # Set via env PROXY_PASSWORD
+  use_selenium_grid: false  # Use Selenium Grid instead of local driver
+  selenium_grid_url: null  # Set via env SELENIUM_GRID_URL
+  browserstack:
+    enabled: false  # Use BrowserStack
+    username: null  # Set via env BROWSERSTACK_USERNAME
+    access_key: null  # Set via env BROWSERSTACK_ACCESS_KEY
+    browser_version: "latest"
+    os: "Windows"
+    os_version: "10"
+
+sources:
+  linkedin:
+    enabled: false
+    max_posts_per_query: 50
+    rate_limit_per_minute: 10
+    
+  reddit:
+    enabled: true
+    max_posts_per_query: 100
+    subreddits: []  # Will be populated from Google Sheets
+    
+  rss:
+    enabled: true
+    feeds: []  # Will be populated from Google Sheets
+    
+  youtube:
+    enabled: true
+    max_videos_per_query: 20
+    max_video_duration_minutes: 10
+    
+  tiktok:
+    enabled: false
+    max_videos_per_query: 30
+    
+  instagram:
+    enabled: false
+    max_posts_per_query: 30
+    include_reels_only: true
+
+content_processing:
+  min_relevance_score: 0.7
+  min_popularity_score: 100
+  allow_sources_without_metrics: true
+  deduplication:
+    enabled: true
+    similarity_threshold: 0.85
+  filtering:
+    min_likes: 10
+    min_comments: 2
+    min_views: 100
+    exclude_keywords: ["spam", "promo", "advertisement"]
+
+generation:
+  blog_posts:
+    enabled: true
+    target_length: 800
+    style: "professional"
+    
+  video_scripts:
+    enabled: true
+    target_length: 500
+    style: "engaging"
+
+claude:
+  model: "claude-3-opus-20240229"
+  max_tokens: 4000
+  temperature: 0.7
+
+output:
+  google_sheets:
+    enabled: false
+    spreadsheet_id: null  # Set via env
+    sheet_name: "Generated Content"
+    columns:
+      - timestamp
+      - niche
+      - source
+      - original_url
+      - title
+      - content_type
+      - generated_content
+      - relevance_score
+      - popularity_score
+      - status
+
+publication:
+  enabled: false
+  auto_publish: false
+  platforms: []
+

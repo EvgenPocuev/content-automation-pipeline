@@ -1,0 +1,94 @@
+# Example configuration file for testing
+niches:
+  - niche: "AI agents"
+    keywords:
+      - "AI agents"
+      - "automation"
+      - "LLM workflows"
+    sources:
+      - reddit
+      - rss
+      - youtube
+
+sources:
+  linkedin:
+    enabled: false
+    max_posts_per_query: 20
+    rate_limit_per_minute: 5
+    
+  reddit:
+    enabled: true
+    max_posts_per_query: 50
+    subreddits: []  # Will be populated from Google Sheets
+    
+  rss:
+    enabled: true
+    feeds: []  # Will be populated from Google Sheets
+    
+  youtube:
+    enabled: true
+    max_videos_per_query: 10
+    max_video_duration_minutes: 10
+    
+  tiktok:
+    enabled: false  # Disabled by default (requires complex setup)
+    max_videos_per_query: 20
+    
+  instagram:
+    enabled: false  # Disabled by default (requires complex setup)
+    max_posts_per_query: 20
+    include_reels_only: true
+
+content_processing:
+  min_relevance_score: 0.6  # Lower threshold for testing
+  min_popularity_score: 50  # Lower threshold for testing
+  max_content_per_niche: 5  # Limit for testing
+  allow_sources_without_metrics: true
+  deduplication:
+    enabled: true
+    similarity_threshold: 0.85
+  filtering:
+    min_likes: 5  # Lower threshold for testing
+    min_comments: 1
+    min_views: 50
+    exclude_keywords: ["spam", "promo", "advertisement", "click here"]
+
+generation:
+  blog_posts:
+    enabled: true
+    target_length: 600  # Shorter for testing
+    style: "professional"
+    
+  video_scripts:
+    enabled: true
+    target_length: 400  # Shorter for testing
+    style: "engaging"
+
+claude:
+  model: "claude-3-sonnet-20240229"  # More affordable model for testing
+  max_tokens: 2000
+  temperature: 0.7
+
+output:
+  google_sheets:
+    enabled: false
+    spreadsheet_id: null  # Set via env
+    sheet_name: "Generated Content"
+    columns:
+      - timestamp
+      - niche
+      - source
+      - original_url
+      - title
+      - content_type
+      - generated_content
+      - relevance_score
+      - popularity_score
+      - status
+
+publication:
+  enabled: false
+  auto_publish: false
+  platforms: []
+
+log_level: "INFO"
